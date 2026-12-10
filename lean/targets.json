@@ -24,6 +24,30 @@
           "value": "位于坐标模长给定的向量集合内的超圆盘，要求其相位和的每个坐标模长为常数；该引理把这一条件转化为生成元支撑互不相交。\n\n证明是初等的：分离出一个系数 $a_pu$，比较 $u=\\pm1,\\pm i$ 时的 $|a_pu+B|^2$。模长恒定迫使在其余相位任意取值时交叉项都为零，因此至多一个系数非零。"
         }
       },
+      "review": {
+        "boundary_cases": "$m=0$ and $m=1$ are trivially included; the all-zero vector is allowed.",
+        "correspondence": {
+          "conclusion": "At most one $a_p$ is nonzero.",
+          "correspondence": "The Lean statement quantifies over m, a : Fin m → ℂ and a real c, and assumes ‖∑ a_p u_p‖ = c for every independent choice of unit phases u. This is exactly 'constant for all independent u_p ∈ 𝕋'. The conclusion `a p ≠ 0 → a q ≠ 0 → p = q` is 'at most one a_p is nonzero'. Complex coefficients are the generality used in the applications (a_p = (v_p)_j), the lemma is true there by the source's ±1, ±i argument, and the m = 0, m = 1 and zero-vector boundaries are handled correctly.",
+          "definitions": "$\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$. No other notion needed.",
+          "hypotheses": "$|\\sum_p a_pu_p|$ takes the same value for all choices of independent phases.",
+          "reviewer": "site-review-scYRzlgD162FHpl3bDq1Zp-kihYWIOO1zRODkDvs2nY",
+          "scope": "Original curated target direct-95df6e7faee1e39d6f2782ce / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$, $m\\in\\mathbb N$, $a\\in\\mathbb C^m$ and $c\\in\\mathbb R$. If $|\\sum_{p=1}^m a_pu_p|=c$ for all independent choices $u\\in\\mathbb T^m$, then at most one $a_p$ is nonzero: $a_p\\ne0\\ne a_q\\Rightarrow p=q$."
+        },
+        "dependencies": "Elementary: compare $|a_pu+B|^2$ at $u=\\pm1,\\pm i$.",
+        "domains": "Finitely many coefficients $a_1,\\dots,a_m\\in\\mathbb C$ (in the application $a_p=(v_p)_j$ are complex coordinates); phases $u_p\\in\\mathbb T$ chosen independently.",
+        "evidence": {
+          "audit_sha256": "33ce58442bd53f56c88d9d31268ae1bdb7c7c7948ccedb17871a0147a6e73fe1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8de37d8dcf58b19807d6bb19a825c1093849dbe938cf11ff4beaf3d9b6012779"
+        },
+        "nonvacuity": "Any $a$ with a single nonzero entry satisfies the hypothesis (e.g. $a=(1,0)$, value $c=1$).",
+        "preparer": "site-publication-d9865e6b226d23bc7de3a993668fdbd4b7df0751",
+        "reviewer": "site-review-scYRzlgD162FHpl3bDq1Zp-kihYWIOO1zRODkDvs2nY",
+        "source_sha256": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a",
+        "target_digest": "ffd3e4fd0ee6ecf7fc2bacacff7fe0802c846163d222e6f977fab021a1dd9fd2"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d9865e6b226d23bc7de3a993668fdbd4b7df0751",
         "sha256": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ffd3e4fd0ee6ecf7fc2bacacff7fe0802c846163d222e6f977fab021a1dd9fd2"
     }
   }
