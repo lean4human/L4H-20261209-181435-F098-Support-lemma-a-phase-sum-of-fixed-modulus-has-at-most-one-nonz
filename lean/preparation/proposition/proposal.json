@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$, $m\\in\\mathbb N$, $a\\in\\mathbb C^m$ and $c\\in\\mathbb R$. If $|\\sum_{p=1}^m a_pu_p|=c$ for all independent choices $u\\in\\mathbb T^m$, then at most one $a_p$ is nonzero: $a_p\\ne0\\ne a_q\\Rightarrow p=q$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Lemma 2 (support obstruction): if `|∑_p a_p u_p|` takes one fixed value `c` for all\nindependent phases `u_p ∈ 𝕋`, then at most one `a_p` is nonzero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (a : Fin m → ℂ) (c : ℝ),\n    (∀ u : Fin m → ℂ, (∀ p, ‖u p‖ = 1) → ‖∑ p, a p * u p‖ = c) →\n      ∀ p q : Fin m, a p ≠ 0 → a q ≠ 0 → p = q\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d9865e6b226d23bc7de3a993668fdbd4b7df0751",
+  "reading": {
+    "en": {
+      "contribution": "The proof is elementary: isolate one coefficient $a_pu$ and compare $|a_pu+B|^2$ at $u=\\pm1,\\pm i$. Constancy of the modulus forces the cross term to vanish for every choice of the other phases, so at most one coefficient can be nonzero.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note); the same mechanism underlies Ding and Hu's Section II, Eq. (10).",
+      "motivation": "A hyperdisk inside a set of vectors with prescribed coordinate moduli forces each coordinate of a phase sum to have constant modulus; this lemma converts that into a disjoint-support condition on the generators.",
+      "statement": "Let $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$, $m\\in\\mathbb N$, $a\\in\\mathbb C^m$ and $c\\in\\mathbb R$. If $|\\sum_{p=1}^m a_pu_p|=c$ for all independent choices $u\\in\\mathbb T^m$, then at most one $a_p$ is nonzero: $a_p\\ne0\\ne a_q\\Rightarrow p=q$.",
+      "title": "Support lemma: a phase sum of fixed modulus has at most one nonzero coefficient"
+    },
+    "zh": {
+      "contribution": "证明是初等的：分离出一个系数 $a_pu$，比较 $u=\\pm1,\\pm i$ 时的 $|a_pu+B|^2$。模长恒定迫使在其余相位任意取值时交叉项都为零，因此至多一个系数非零。",
+      "credit": "Haobo Ma 和 Wenlin Zhang（本文）；同一机制也是 Ding 和 Hu 第二节式 (10) 的基础。",
+      "motivation": "位于坐标模长给定的向量集合内的超圆盘，要求其相位和的每个坐标模长为常数；该引理把这一条件转化为生成元支撑互不相交。",
+      "statement": "设 $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$，$m\\in\\mathbb N$，$a\\in\\mathbb C^m$，$c\\in\\mathbb R$。若对所有独立选取的 $u\\in\\mathbb T^m$ 都有 $|\\sum_{p=1}^m a_pu_p|=c$，则至多一个 $a_p$ 非零：$a_p\\ne0\\ne a_q\\Rightarrow p=q$。",
+      "title": "支撑引理：模长固定的相位和至多有一个非零系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181435-F098-Support-lemma-a-phase-sum-of-fixed-modulus-has-at-most-one-nonz",
+  "review_scope": {
+    "boundary_cases": "$m=0$ and $m=1$ are trivially included; the all-zero vector is allowed.",
+    "correspondence": {
+      "conclusion": "At most one $a_p$ is nonzero.",
+      "correspondence": "The Lean statement quantifies over m, a : Fin m → ℂ and a real c, and assumes ‖∑ a_p u_p‖ = c for every independent choice of unit phases u. This is exactly 'constant for all independent u_p ∈ 𝕋'. The conclusion `a p ≠ 0 → a q ≠ 0 → p = q` is 'at most one a_p is nonzero'. Complex coefficients are the generality used in the applications (a_p = (v_p)_j), the lemma is true there by the source's ±1, ±i argument, and the m = 0, m = 1 and zero-vector boundaries are handled correctly.",
+      "definitions": "$\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$. No other notion needed.",
+      "hypotheses": "$|\\sum_p a_pu_p|$ takes the same value for all choices of independent phases.",
+      "reviewer": "site-review-scYRzlgD162FHpl3bDq1Zp-kihYWIOO1zRODkDvs2nY",
+      "scope": "Original curated target direct-95df6e7faee1e39d6f2782ce / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$, $m\\in\\mathbb N$, $a\\in\\mathbb C^m$ and $c\\in\\mathbb R$. If $|\\sum_{p=1}^m a_pu_p|=c$ for all independent choices $u\\in\\mathbb T^m$, then at most one $a_p$ is nonzero: $a_p\\ne0\\ne a_q\\Rightarrow p=q$."
+    },
+    "dependencies": "Elementary: compare $|a_pu+B|^2$ at $u=\\pm1,\\pm i$.",
+    "domains": "Finitely many coefficients $a_1,\\dots,a_m\\in\\mathbb C$ (in the application $a_p=(v_p)_j$ are complex coordinates); phases $u_p\\in\\mathbb T$ chosen independently.",
+    "nonvacuity": "Any $a$ with a single nonzero entry satisfies the hypothesis (e.g. $a=(1,0)$, value $c=1$).",
+    "preparer": "site-publication-d9865e6b226d23bc7de3a993668fdbd4b7df0751",
+    "reviewer": "site-review-scYRzlgD162FHpl3bDq1Zp-kihYWIOO1zRODkDvs2nY",
+    "source_sha256": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a",
+    "target_digest": "ffd3e4fd0ee6ecf7fc2bacacff7fe0802c846163d222e6f977fab021a1dd9fd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 4406..4504 sha256 f9c0a7ebcd468ac5664a7c55a4fc37666307f864ab73e815a4891a0e58d841ec",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23970197\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23970198\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 16544, \"sha256\": \"cb95ae6ab0c4d7e1afe88cffea593b83f12c878a5140d6fbe4fed5d9a6b09db9\", \"url\": \"/api/v1/collected-papers/ding-hu-2020-hyperdisk-regular-subset-finite-cover/files/source?version=2\"}, \"work\": \"ding-hu-2020-hyperdisk-regular-subset-finite-cover\"}",
+    "revision": "d9865e6b226d23bc7de3a993668fdbd4b7df0751",
+    "sha256": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a"
+  },
+  "source_digest": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a",
+  "sources": {
+    "README.md": {
+      "sha256": "aa147703f537bfc1b06785c38a4bc7ec6f030168fe3d3614ca8c49022e31488a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lemma 2 (support obstruction): if `|∑_p a_p u_p|` takes one fixed value `c` for all\nindependent phases `u_p ∈ 𝕋`, then at most one `a_p` is nonzero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (a : Fin m → ℂ) (c : ℝ),\n    (∀ u : Fin m → ℂ, (∀ p, ‖u p‖ = 1) → ‖∑ p, a p * u p‖ = c) →\n      ∀ p q : Fin m, a p ≠ 0 → a q ≠ 0 → p = q\n",
+    "state": "preparing",
+    "target_digest": "ffd3e4fd0ee6ecf7fc2bacacff7fe0802c846163d222e6f977fab021a1dd9fd2"
+  },
+  "target_id": "proposition"
+}
